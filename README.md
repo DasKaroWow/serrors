@@ -1,5 +1,11 @@
 # `serrors` - Structured Errors for Go
 
+[![CI](https://github.com/MarwanAlsoltany/serrors/actions/workflows/ci.yml/badge.svg)](https://github.com/MarwanAlsoltany/serrors/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/MarwanAlsoltany/serrors.svg)](https://pkg.go.dev/github.com/MarwanAlsoltany/serrors)
+[![Go Report Card](https://goreportcard.com/badge/github.com/MarwanAlsoltany/serrors)](https://goreportcard.com/report/github.com/MarwanAlsoltany/serrors)
+[![Coverage](https://codecov.io/gh/MarwanAlsoltany/serrors/branch/master/graph/badge.svg)](https://codecov.io/gh/MarwanAlsoltany/serrors)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](./LICENSE)
+
 Go's standard error handling is minimal by design. It provides `errors.New`, `fmt.Errorf`, `errors.Unwrap`, `errors.Join`, `errors.Is`, `errors.As`, and then gets out of the way. For small programs, that is exactly right. For larger systems built from multiple layers and packages, the minimal approach leaves much to be desired and several practical problems unsolved.
 
 The key insight the standard library encodes — and that many codebases fail to act on — is that <u>**errors are values**</u>. Unlike exceptions, they are not just signals that "something went wrong"; they carry meaning, context, and identity that can be inspected, matched, and acted upon programmatically. `fmt.Errorf` with `%w` gets partway there, but it stops at wrapping: the resulting value carries the chain but exposes none of the structure. `serrors` exists to fill that gap. It takes that idea to its logical conclusion: errors are first-class, typed, structured values with an identity, an operation chain, attached data, and a formatting contract.
