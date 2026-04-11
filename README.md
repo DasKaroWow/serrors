@@ -96,6 +96,10 @@ Unlike those libraries, `serrors` is deliberately the lightest: no global switch
 go get github.com/MarwanAlsoltany/serrors
 ```
 
+## Examples
+
+Runnable, self-verifying examples covering all major patterns are in [`example_test.go`](./example_test.go). They are compiled and executed on every `go test ./...` run and are rendered automatically on [pkg.go.dev](https://pkg.go.dev/github.com/MarwanAlsoltany/serrors) alongside the API documentation.
+
 ## Quick Start
 
 This package supports two modes of operation: package-level functions on a default domain (suitable for most small applications), and explicit `Domain` instances for library authors or multi-domain applications that need isolated error namespaces.
