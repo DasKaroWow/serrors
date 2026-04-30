@@ -23,8 +23,12 @@ func Default() *Domain {
 }
 
 // SetDefault replaces the default domain used by all package-level functions.
+// It panics if d is nil.
 // After calling SetDefault, use Default().Root() to obtain the active default's root sentinel.
 func SetDefault(d *Domain) {
+	if d == nil {
+		panic("serrors: SetDefault: nil domain")
+	}
 	defaultDomain.Store(d)
 }
 

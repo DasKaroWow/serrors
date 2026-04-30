@@ -71,6 +71,12 @@ func TestSetDefault(t *testing.T) {
 	assert.Same(t, other, p.Load())
 }
 
+func TestSetDefaultNilPanics(t *testing.T) {
+	assert.PanicsWithValue(t, "serrors: SetDefault: nil domain", func() {
+		SetDefault(nil)
+	})
+}
+
 func TestReset(t *testing.T) {
 	original := Default()
 	t.Cleanup(func() { SetDefault(original) })
